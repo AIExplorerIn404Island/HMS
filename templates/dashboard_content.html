@@ -1,0 +1,163 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+<div class="dashboard-content">
+    
+    <!-- Stats Cards -->
+    <div class="dashboard-stats">
+        <div class="dashboard-stat-card primary">
+            <i class="fas fa-user-injured"></i>
+            <div class="stat-value">{{ stats.total_patients or 0 }}</div>
+            <div class="stat-label">Total Patients</div>
+        </div>
+        
+        <div class="dashboard-stat-card success">
+            <i class="fas fa-user-md"></i>
+            <div class="stat-value">{{ stats.total_doctors or 0 }}</div>
+            <div class="stat-label">Total Doctors</div>
+        </div>
+        
+        <div class="dashboard-stat-card warning">
+            <i class="fas fa-calendar-check"></i>
+            <div class="stat-value">{{ stats.total_appointments or 0 }}</div>
+            <div class="stat-label">Total Appointments</div>
+        </div>
+        
+        <div class="dashboard-stat-card danger">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <div class="stat-value">${{ stats.total_revenue or 0 }}</div>
+            <div class="stat-label">Total Revenue</div>
+        </div>
+    </div>
+
+    <!-- Recent Patients Table -->
+    <div class="dashboard-section">
+        <h3><i class="fas fa-user-injured me-2"></i>Recent Patients</h3>
+        <div class="table-responsive">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if recent_patients %}
+                        {% for patient in recent_patients %}
+                        <tr>
+                            <td>{{ patient.id }}</td>
+                            <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+                            <td>{{ patient.email }}</td>
+                            <td>{{ patient.phone or '-' }}</td>
+                            <td>{{ patient.department or 'General' }}</td>
+                            <td>
+                                {% if patient.status == 'active' %}
+                                    <span class="status-badge status-active">Active</span>
+                                {% else %}
+                                    <span class="status-badge status-inactive">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{{ url_for('patient.view', patient_id=patient.id) }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center">No patients found</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Recent Appointments Table -->
+    <div class="dashboard-section">
+        <h3><i class="fas fa-calendar-alt me-2"></i>Recent Appointments</h3>
+        <div class="table-responsive">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date & Time</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if recent_appointments %}
+                        {% for appointment in recent_appointments %}
+                        <tr>
+                            <td>{{ appointment.id }}</td>
+                            <td>{{ appointment.patient.first_name }} {{ appointment.patient.last_name }}</td>
+                            <td>{{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }}</td>
+                            <td>{{ appointment.appointment_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>{{ appointment.type or 'Consultation' }}</td>
+                            <td>
+                                {% if appointment.status == 'confirmed' %}
+                                    <span class="status-badge status-active">Confirmed</span>
+                                {% elif appointment.status == 'pending' %}
+                                    <span class="status-badge status-pending">Pending</span>
+                                {% elif appointment.status == 'completed' %}
+                                    <span class="status-badge status-completed">Completed</span>
+                                {% else %}
+                                    <span class="status-badge status-inactive">Cancelled</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{{ url_for('appointment.view', appointment_id=appointment.id) }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center">No appointments found</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="dashboard-section">
+        <h3><i class="fas fa-bolt me-2"></i>Quick Actions</h3>
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <a href="{{ url_for('patient.add') }}" class="btn btn-primary w-100">
+                    <i class="fas fa-user-plus me-2"></i>Add Patient
+                </a>
+            </div>
+            <div class="col-md-3 mb-3">
+                <a href="{{ url_for('doctor.add') }}" class="btn btn-success w-100">
+                    <i class="fas fa-user-md me-2"></i>Add Doctor
+                </a>
+            </div>
+            <div class="col-md-3 mb-3">
+                <a href="{{ url_for('appointment.add') }}" class="btn btn-info w-100">
+                    <i class="fas fa-calendar-plus me-2"></i>Book Appointment
+                </a>
+            </div>
+            <div class="col-md-3 mb-3">
+                <a href="{{ url_for('billing.add') }}" class="btn btn-warning w-100">
+                    <i class="fas fa-file-invoice me-2"></i>Create Invoice
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,982 @@
+/**
+ * Hospital Management System - Responsive Styles
+ * Mobile-first responsive design with breakpoints
+ */
+
+/* ==========================================================================
+   Base Responsive Variables
+   ========================================================================== */
+
+:root {
+    /* Breakpoints */
+    --hms-breakpoint-sm: 576px;
+    --hms-breakpoint-md: 768px;
+    --hms-breakpoint-lg: 992px;
+    --hms-breakpoint-xl: 1200px;
+    --hms-breakpoint-xxl: 1400px;
+    
+    /* Sidebar */
+    --hms-sidebar-width: 280px;
+    --hms-sidebar-width-collapsed: 70px;
+    
+    /* Header */
+    --hms-header-height: 60px;
+}
+
+/* ==========================================================================
+   Mobile First - Base Styles (320px+)
+   ========================================================================== */
+
+/* Navigation - Mobile Menu */
+.navbar {
+    padding: var(--hms-spacing-sm) var(--hms-spacing-sm);
+}
+
+.navbar-brand {
+    font-size: var(--hms-font-size-lg);
+}
+
+.navbar-collapse {
+    background: var(--hms-primary);
+    padding: var(--hms-spacing-md);
+    border-radius: var(--hms-border-radius-lg);
+    margin-top: var(--hms-spacing-md);
+}
+
+.navbar-nav .nav-link {
+    padding: var(--hms-spacing-sm) var(--hms-spacing-md);
+    font-size: var(--hms-font-size-sm);
+}
+
+/* Dashboard Sidebar - Mobile */
+.dashboard-sidebar {
+    width: var(--hms-sidebar-width);
+    transform: translateX(-100%);
+    transition: transform var(--hms-transition-normal);
+}
+
+.dashboard-sidebar.show {
+    transform: translateX(0);
+}
+
+.dashboard-sidebar.collapsed {
+    width: var(--hms-sidebar-width-collapsed);
+}
+
+.dashboard-sidebar.collapsed .sidebar-text {
+    display: none;
+}
+
+.dashboard-sidebar.collapsed .dashboard-sidebar-menu a {
+    padding: var(--hms-spacing-md);
+    justify-content: center;
+}
+
+.dashboard-sidebar.collapsed .dashboard-sidebar-menu a i {
+    margin-right: 0;
+}
+
+.dashboard-sidebar.collapsed .dashboard-sidebar-header h4 {
+    font-size: var(--hms-font-size-lg);
+}
+
+.dashboard-main {
+    margin-left: 0;
+}
+
+/* Dashboard Header - Mobile */
+.dashboard-header {
+    padding: var(--hms-spacing-sm) var(--hms-spacing-md);
+}
+
+.dashboard-header h2 {
+    font-size: var(--hms-font-size-base);
+}
+
+.dashboard-header .user-info {
+    gap: var(--hms-spacing-sm);
+}
+
+.dashboard-header .user-avatar {
+    width: 35px;
+    height: 35px;
+    font-size: var(--hms-font-size-sm);
+}
+
+/* Dashboard Content - Mobile */
+.dashboard-content {
+    padding: var(--hms-spacing-md);
+}
+
+/* Dashboard Stats - Mobile */
+.dashboard-stats {
+    grid-template-columns: 1fr;
+    gap: var(--hms-spacing-md);
+}
+
+/* Dashboard Section - Mobile */
+.dashboard-section {
+    padding: var(--hms-spacing-md);
+}
+
+.dashboard-section h3 {
+    font-size: var(--hms-font-size-base);
+}
+
+/* Tables - Mobile */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive .table {
+    min-width: 600px;
+}
+
+/* Forms - Mobile */
+.form-group {
+    margin-bottom: var(--hms-spacing-sm);
+}
+
+.form-control {
+    padding: 0.5rem 0.75rem;
+    font-size: var(--hms-font-size-sm);
+}
+
+/* Buttons - Mobile */
+.btn {
+    padding: 0.5rem 0.75rem;
+    font-size: var(--hms-font-size-sm);
+}
+
+.btn-lg {
+    padding: 0.625rem 1.25rem;
+    font-size: var(--hms-font-size-sm);
+}
+
+/* Cards - Mobile */
+.card {
+    border-radius: var(--hms-border-radius-md);
+}
+
+.card-header {
+    padding: var(--hms-spacing-sm) var(--hms-spacing-md);
+    font-size: var(--hms-font-size-sm);
+}
+
+.card-body {
+    padding: var(--hms-spacing-md);
+}
+
+/* Modals - Mobile */
+.modal-dialog {
+    margin: var(--hms-spacing-lg) auto;
+    max-width: 100%;
+}
+
+.modal-content {
+    border-radius: var(--hms-border-radius-md);
+}
+
+.modal-header {
+    padding: var(--hms-spacing-md);
+}
+
+.modal-body {
+    padding: var(--hms-spacing-md);
+}
+
+.modal-footer {
+    padding: var(--hms-spacing-sm) var(--hms-spacing-md);
+}
+
+/* Landing Page - Mobile */
+.landing-hero {
+    padding: var(--hms-spacing-2xl) 0;
+}
+
+.landing-hero h1 {
+    font-size: var(--hms-font-size-3xl);
+}
+
+.landing-hero p {
+    font-size: var(--hms-font-size-lg);
+}
+
+.landing-hero .btn {
+    padding: var(--hms-spacing-sm) var(--hms-spacing-lg);
+    font-size: var(--hms-font-size-sm);
+}
+
+.landing-features,
+.landing-quick-actions,
+.landing-contact {
+    padding: var(--hms-spacing-2xl) 0;
+}
+
+.landing-features h2,
+.landing-quick-actions h2,
+.landing-contact h2 {
+    font-size: var(--hms-font-size-2xl);
+}
+
+.feature-grid,
+.quick-actions-grid {
+    grid-template-columns: 1fr;
+    gap: var(--hms-spacing-lg);
+}
+
+.feature-card,
+.quick-action-card {
+    padding: var(--hms-spacing-lg);
+}
+
+.contact-info {
+    flex-direction: column;
+    gap: var(--hms-spacing-lg);
+}
+
+.contact-item {
+    min-width: 100%;
+}
+
+/* Register Form - Mobile */
+.register-form {
+    grid-template-columns: 1fr;
+    gap: var(--hms-spacing-sm);
+}
+
+.register-form .full-width,
+.register-form .btn-register {
+    grid-column: span 1;
+}
+
+/* Alert - Mobile */
+.alert {
+    padding: var(--hms-spacing-sm) var(--hms-spacing-md);
+    font-size: var(--hms-font-size-sm);
+}
+
+/* Skeleton - Mobile */
+.skeleton-text {
+    height: 0.875rem;
+}
+
+.skeleton-title {
+    height: 1.5rem;
+}
+
+/* ==========================================================================
+   Tablet - Small Devices (576px+)
+   ========================================================================== */
+
+@media (min-width: 576px) {
+    /* Navigation - Tablet */
+    .navbar-collapse {
+        margin-top: 0;
+    }
+    
+    .navbar-nav .nav-link {
+        padding: var(--hms-spacing-sm) var(--hms-spacing-md);
+    }
+    
+    /* Dashboard Sidebar - Tablet */
+    .dashboard-sidebar {
+        width: var(--hms-sidebar-width);
+    }
+    
+    .dashboard-sidebar.collapsed {
+        width: var(--hms-sidebar-width-collapsed);
+    }
+    
+    /* Dashboard Stats - Tablet */
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--hms-spacing-md);
+    }
+    
+    /* Dashboard Section - Tablet */
+    .dashboard-section {
+        padding: var(--hms-spacing-lg);
+    }
+    
+    /* Landing Page - Tablet */
+    .landing-hero h1 {
+        font-size: var(--hms-font-size-4xl);
+    }
+    
+    .landing-hero p {
+        font-size: var(--hms-font-size-xl);
+    }
+    
+    .feature-grid,
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--hms-spacing-lg);
+    }
+    
+    /* Cards - Tablet */
+    .stat-card {
+        padding: var(--hms-spacing-lg);
+    }
+    
+    .stat-card-value {
+        font-size: 2.25rem;
+    }
+}
+
+/* ==========================================================================
+   Tablet - Medium Devices (768px+)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+    /* Navigation - Tablet */
+    .navbar {
+        padding: 0 var(--hms-spacing-md);
+    }
+    
+    .navbar-brand {
+        font-size: var(--hms-font-size-xl);
+    }
+    
+    .navbar-nav .nav-link {
+        padding: var(--hms-spacing-sm) var(--hms-spacing-lg);
+        font-size: var(--hms-font-size-base);
+    }
+    
+    /* Dashboard Sidebar - Tablet */
+    .dashboard-sidebar {
+        width: var(--hms-sidebar-width);
+    }
+    
+    .dashboard-sidebar.collapsed {
+        width: var(--hms-sidebar-width-collapsed);
+    }
+    
+    .dashboard-sidebar.collapsed .dashboard-sidebar-menu a {
+        padding: var(--hms-spacing-md);
+    }
+    
+    .dashboard-sidebar.collapsed .dashboard-sidebar-menu a i {
+        margin-right: 0;
+    }
+    
+    .dashboard-sidebar.collapsed .dashboard-sidebar-header h4 {
+        font-size: var(--hms-font-size-lg);
+    }
+    
+    /* Dashboard Header - Tablet */
+    .dashboard-header {
+        padding: var(--hms-spacing-md) var(--hms-spacing-lg);
+    }
+    
+    .dashboard-header h2 {
+        font-size: var(--hms-font-size-xl);
+    }
+    
+    .dashboard-header .user-avatar {
+        width: 45px;
+        height: 45px;
+        font-size: var(--hms-font-size-base);
+    }
+    
+    /* Dashboard Content - Tablet */
+    .dashboard-content {
+        padding: var(--hms-spacing-lg);
+    }
+    
+    /* Dashboard Stats - Tablet */
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--hms-spacing-lg);
+    }
+    
+    /* Dashboard Section - Tablet */
+    .dashboard-section {
+        padding: var(--hms-spacing-lg);
+    }
+    
+    /* Tables - Tablet */
+    .table-responsive {
+        display: block;
+    }
+    
+    .table-responsive .table {
+        min-width: auto;
+    }
+    
+    /* Forms - Tablet */
+    .form-control {
+        padding: 0.625rem 0.875rem;
+        font-size: var(--hms-font-size-base);
+    }
+    
+    /* Buttons - Tablet */
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: var(--hms-font-size-base);
+    }
+    
+    /* Cards - Tablet */
+    .card-header {
+        padding: var(--hms-spacing-md) var(--hms-spacing-lg);
+        font-size: var(--hms-font-size-base);
+    }
+    
+    .card-body {
+        padding: var(--hms-spacing-lg);
+    }
+    
+    /* Modals - Tablet */
+    .modal-dialog {
+        margin: var(--hms-spacing-xl) auto;
+        max-width: 500px;
+    }
+    
+    /* Landing Page - Tablet */
+    .landing-hero {
+        padding: var(--hms-spacing-3xl) 0;
+    }
+    
+    .landing-hero h1 {
+        font-size: var(--hms-font-size-4xl);
+    }
+    
+    .landing-hero p {
+        font-size: var(--hms-font-size-xl);
+    }
+    
+    .landing-hero .btn {
+        padding: var(--hms-spacing-md) var(--hms-spacing-xl);
+        font-size: var(--hms-font-size-base);
+    }
+    
+    .landing-features,
+    .landing-quick-actions,
+    .landing-contact {
+        padding: var(--hms-spacing-3xl) 0;
+    }
+    
+    .landing-features h2,
+    .landing-quick-actions h2,
+    .landing-contact h2 {
+        font-size: var(--hms-font-size-3xl);
+    }
+    
+    .feature-grid,
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--hms-spacing-xl);
+    }
+    
+    .feature-card,
+    .quick-action-card {
+        padding: var(--hms-spacing-xl);
+    }
+    
+    .contact-info {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--hms-spacing-xl);
+    }
+    
+    .contact-item {
+        min-width: 250px;
+    }
+    
+    /* Register Form - Tablet */
+    .register-form {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--hms-spacing-md);
+    }
+    
+    .register-form .full-width,
+    .register-form .btn-register {
+        grid-column: span 2;
+    }
+    
+    /* Alert - Tablet */
+    .alert {
+        padding: var(--hms-spacing-md) var(--hms-spacing-lg);
+        font-size: var(--hms-font-size-base);
+    }
+    
+    /* Skeleton - Tablet */
+    .skeleton-text {
+        height: 1rem;
+    }
+    
+    .skeleton-title {
+        height: 2rem;
+    }
+}
+
+/* ==========================================================================
+   Desktop - Large Devices (992px+)
+   ========================================================================== */
+
+@media (min-width: 992px) {
+    /* Navigation - Desktop */
+    .navbar-collapse {
+        display: flex !important;
+        background: transparent;
+        padding: 0;
+        margin-top: 0;
+    }
+    
+    .navbar-nav {
+        display: flex;
+        margin-top: 0;
+    }
+    
+    .navbar-nav .nav-link {
+        padding: var(--hms-spacing-sm) var(--hms-spacing-md);
+        font-size: var(--hms-font-size-base);
+    }
+    
+    /* Dashboard Sidebar - Desktop */
+    .dashboard-sidebar {
+        width: var(--hms-sidebar-width);
+        transform: none !important;
+    }
+    
+    .dashboard-sidebar.collapsed {
+        width: var(--hms-sidebar-width-collapsed);
+    }
+    
+    .dashboard-sidebar.collapsed .dashboard-sidebar-menu a {
+        padding: var(--hms-spacing-md) var(--hms-spacing-lg);
+        justify-content: center;
+    }
+    
+    .dashboard-sidebar.collapsed .dashboard-sidebar-menu a i {
+        margin-right: 0;
+    }
+    
+    .dashboard-sidebar.collapsed .dashboard-sidebar-header h4 {
+        font-size: var(--hms-font-size-lg);
+    }
+    
+    /* Dashboard Main - Desktop */
+    .dashboard-main {
+        margin-left: var(--hms-sidebar-width);
+    }
+    
+    /* Dashboard Header - Desktop */
+    .dashboard-header {
+        padding: var(--hms-spacing-md) var(--hms-spacing-lg);
+    }
+    
+    .dashboard-header h2 {
+        font-size: var(--hms-font-size-xl);
+    }
+    
+    .dashboard-header .user-info {
+        gap: var(--hms-spacing-md);
+    }
+    
+    .dashboard-header .user-avatar {
+        width: 45px;
+        height: 45px;
+        font-size: var(--hms-font-size-base);
+    }
+    
+    /* Dashboard Content - Desktop */
+    .dashboard-content {
+        padding: var(--hms-spacing-lg);
+    }
+    
+    /* Dashboard Stats - Desktop */
+    .dashboard-stats {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--hms-spacing-lg);
+    }
+    
+    /* Dashboard Section - Desktop */
+    .dashboard-section {
+        padding: var(--hms-spacing-lg);
+    }
+    
+    /* Tables - Desktop */
+    .table-responsive {
+        display: block;
+    }
+    
+    .table-responsive .table {
+        min-width: auto;
+    }
+    
+    /* Forms - Desktop */
+    .form-control {
+        padding: 0.625rem 0.875rem;
+        font-size: var(--hms-font-size-base);
+    }
+    
+    /* Buttons - Desktop */
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: var(--hms-font-size-base);
+    }
+    
+    .btn-lg {
+        padding: 0.75rem 1.5rem;
+        font-size: var(--hms-font-size-lg);
+    }
+    
+    /* Cards - Desktop */
+    .card-header {
+        padding: var(--hms-spacing-md) var(--hms-spacing-lg);
+        font-size: var(--hms-font-size-base);
+    }
+    
+    .card-body {
+        padding: var(--hms-spacing-lg);
+    }
+    
+    /* Modals - Desktop */
+    .modal-dialog {
+        margin: var(--hms-spacing-xl) auto;
+        max-width: 500px;
+    }
+    
+    .modal-lg {
+        max-width: 800px;
+    }
+    
+    .modal-xl {
+        max-width: 1140px;
+    }
+    
+    /* Landing Page - Desktop */
+    .landing-hero {
+        padding: var(--hms-spacing-4xl) 0;
+    }
+    
+    .landing-hero h1 {
+        font-size: var(--hms-font-size-4xl);
+    }
+    
+    .landing-hero p {
+        font-size: var(--hms-font-size-xl);
+    }
+    
+    .landing-hero .btn {
+        padding: var(--hms-spacing-md) var(--hms-spacing-xl);
+        font-size: var(--hms-font-size-base);
+    }
+    
+    .landing-features,
+    .landing-quick-actions,
+    .landing-contact {
+        padding: var(--hms-spacing-3xl) 0;
+    }
+    
+    .landing-features h2,
+    .landing-quick-actions h2,
+    .landing-contact h2 {
+        font-size: var(--hms-font-size-3xl);
+    }
+    
+    .feature-grid,
+    .quick-actions-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--hms-spacing-xl);
+    }
+    
+    .feature-card,
+    .quick-action-card {
+        padding: var(--hms-spacing-xl);
+    }
+    
+    .contact-info {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: var(--hms-spacing-xl);
+    }
+    
+    .contact-item {
+        min-width: 250px;
+    }
+    
+    /* Register Form - Desktop */
+    .register-form {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--hms-spacing-md);
+    }
+    
+    .register-form .full-width,
+    .register-form .btn-register {
+        grid-column: span 2;
+    }
+    
+    /* Alert - Desktop */
+    .alert {
+        padding: var(--hms-spacing-md) var(--hms-spacing-lg);
+        font-size: var(--hms-font-size-base);
+    }
+    
+    /* Skeleton - Desktop */
+    .skeleton-text {
+        height: 1rem;
+    }
+    
+    .skeleton-title {
+        height: 2rem;
+    }
+}
+
+/* ==========================================================================
+   Large Desktop - Extra Large Devices (1200px+)
+   ========================================================================== */
+
+@media (min-width: 1200px) {
+    /* Dashboard Stats - Large Desktop */
+    .dashboard-stats {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--hms-spacing-xl);
+    }
+    
+    /* Landing Page - Large Desktop */
+    .landing-hero h1 {
+        font-size: var(--hms-font-size-5xl);
+    }
+    
+    .landing-hero p {
+        font-size: var(--hms-font-size-2xl);
+    }
+    
+    .landing-hero .btn {
+        padding: var(--hms-spacing-lg) var(--hms-spacing-2xl);
+        font-size: var(--hms-font-size-lg);
+    }
+    
+    .landing-features h2,
+    .landing-quick-actions h2,
+    .landing-contact h2 {
+        font-size: var(--hms-font-size-4xl);
+    }
+    
+    .feature-grid,
+    .quick-actions-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--hms-spacing-xl);
+    }
+    
+    /* Dashboard Content - Large Desktop */
+    .dashboard-content {
+        padding: var(--hms-spacing-xl);
+    }
+    
+    /* Dashboard Section - Large Desktop */
+    .dashboard-section {
+        padding: var(--hms-spacing-xl);
+    }
+}
+
+/* ==========================================================================
+   Extra Large Desktop - XXL Devices (1400px+)
+   ========================================================================== */
+
+@media (min-width: 1400px) {
+    /* Dashboard Stats - XXL Desktop */
+    .dashboard-stats {
+        grid-template-columns: repeat(5, 1fr);
+        gap: var(--hms-spacing-xl);
+    }
+    
+    /* Landing Page - XXL Desktop */
+    .landing-hero h1 {
+        font-size: var(--hms-font-size-6xl);
+    }
+    
+    .landing-hero p {
+        font-size: var(--hms-font-size-2xl);
+    }
+    
+    .landing-hero .btn {
+        padding: var(--hms-spacing-lg) var(--hms-spacing-2xl);
+        font-size: var(--hms-font-size-lg);
+    }
+    
+    .landing-features h2,
+    .landing-quick-actions h2,
+    .landing-contact h2 {
+        font-size: var(--hms-font-size-5xl);
+    }
+    
+    .feature-grid,
+    .quick-actions-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: var(--hms-spacing-xl);
+    }
+    
+    /* Dashboard Content - XXL Desktop */
+    .dashboard-content {
+        padding: var(--hms-spacing-2xl);
+    }
+    
+    /* Dashboard Section - XXL Desktop */
+    .dashboard-section {
+        padding: var(--hms-spacing-xl);
+    }
+}
+
+/* ==========================================================================
+   Landscape Mobile (Portrait to Landscape)
+   ========================================================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .navbar-collapse {
+        display: none !important;
+    }
+    
+    .dashboard-sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .dashboard-sidebar.show {
+        transform: translateX(0);
+    }
+    
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .landing-hero {
+        padding: var(--hms-spacing-xl) 0;
+    }
+    
+    .landing-hero h1 {
+        font-size: var(--hms-font-size-3xl);
+    }
+    
+    .feature-grid,
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==========================================================================
+   Print Styles (Responsive)
+   ========================================================================== */
+
+@media print {
+    .dashboard-sidebar,
+    .dashboard-header,
+    .navbar,
+    footer,
+    .no-print,
+    .btn,
+    .modal,
+    .alert-dismissible .btn-close {
+        display: none !important;
+    }
+    
+    .dashboard-main {
+        margin-left: 0;
+    }
+    
+    body {
+        background-color: #fff;
+    }
+    
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        page-break-inside: avoid;
+    }
+    
+    .table {
+        border: 1px solid #ddd;
+    }
+    
+    .table th,
+    .table td {
+        border: 1px solid #ddd;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        color: #000;
+    }
+    
+    a {
+        color: #000;
+        text-decoration: underline;
+    }
+}
+
+/* ==========================================================================
+   Touch Device Optimizations
+   ========================================================================== */
+
+@media (hover: none) and (pointer: coarse) {
+    /* Larger touch targets */
+    .btn,
+    .nav-link,
+    .form-control,
+    .dropdown-item {
+        min-height: 44px;
+        padding: var(--hms-spacing-md);
+    }
+    
+    /* Disable hover effects */
+    .card-hover:hover,
+    .feature-card:hover,
+    .quick-action-card:hover {
+        transform: none;
+    }
+    
+    /* Better spacing for touch */
+    .dashboard-sidebar-menu a {
+        padding: var(--hms-spacing-lg);
+    }
+    
+    .dashboard-header .user-info {
+        gap: var(--hms-spacing-lg);
+    }
+}
+
+/* ==========================================================================
+   Accessibility - Focus States
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .spinner {
+        animation: none;
+        border: 2px solid var(--hms-gray-300);
+        border-top-color: var(--hms-gray-300);
+    }
+}
+
+/* ==========================================================================
+   High Contrast Mode
+   ========================================================================== */
+
+@media (prefers-contrast: high) {
+    :root {
+        --hms-primary: #0044cc;
+        --hms-success: #006633;
+        --hms-danger: #cc0000;
+        --hms-warning: #cc9900;
+    }
+    
+    .form-control,
+    .btn,
+    .card,
+    .table {
+        border-width: 2px;
+    }
+    
+    .dashboard-sidebar-menu a {
+        border-left-width: 4px;
+    }
+}
+EOF
